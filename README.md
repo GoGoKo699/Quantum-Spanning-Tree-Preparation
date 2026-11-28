@@ -18,6 +18,14 @@ On a [dense hard family](science/weight_contrast_lower_bound.md), both normalize
 
 The degree-rooted vertex state spans the kernel of the weighted incidence block. Preparing the antisymmetric state of all modes perpendicular to this single missing mode supplies the input to polar transport. After transport, the determinants vanish for non-trees and give the square roots of the tree weights, up to normalization and a sign. Reversible rooting and sorting remove that sign and erase the circuit records. Sorted neighbor order supplies the inverse port lookup for endpoint output.
 
+## Run the weighted preparation
+
+1. **Prepare the occupied vertex slots.** Make a uniform vertex state, query its degree, and rotate a flag with amplitude equal to the square root of the ratio of its degree to the maximum possible degree. Uncompute the degree and coherently amplify the successful branch. Write the increasing labels with that vertex omitted, apply the omitted label's parity phase, erase the missing-vertex register and apply the [clean antisymmetrizer](science/weighted_preparation.md#prepare-the-missing-vertex-once).
+2. **Transport each slot to edges.** Prepare the degree-uniform port coin. Use the weight flag, inverse weight query and controlled port reversal to build the [incidence block](science/weighted_preparation.md#the-normalized-incidence-block). Apply singular-value transformation with the known input and success projectors to each occupied slot. Keep the flags coherent. Fold the port directions and use the [sorted inverse-port lookup](science/polar_transport.md#endpoint-encoding-without-graph-dependent-garbage) to write endpoint pairs and clear the port labels.
+3. **Return a clean tree register.** Sort the pairs reversibly and remove the permutation records using the [cleanup circuit](science/coherent_preparation.md#preparation-and-cleanup-circuit). Compute the reduced-incidence sign by rooting the tree, apply it as a phase, and reverse the [sign computation](science/sign_cleanup.md#complete-reversible-phase-circuit). Keep the positive weighted superposition for coherent use, or measure its endpoint list for a classical sample.
+
+The [resource account](science/weighted_preparation.md#joint-error-and-resource-accounting) includes supplied graph access, precision, phase compilation and the joint error of the output and work registers.
+
 ## Read the science
 
 | Question | Authoritative account |
