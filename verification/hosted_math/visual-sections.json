@@ -1,0 +1,14 @@
+{
+  "README.md": [
+    "Run the weighted preparation"
+  ],
+  "science/weighted_preparation.md": [
+    "The normalized incidence block",
+    "Prepare the missing vertex once",
+    "From the polar factor to positive weights",
+    "Joint error and resource accounting"
+  ],
+  "science/sign_cleanup.md": [
+    "Complete reversible phase circuit"
+  ]
+}
